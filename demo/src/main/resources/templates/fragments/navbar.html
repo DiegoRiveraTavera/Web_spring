@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymelea.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary"
+     th:fragment="menu">
+
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">DART</a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/ofertaEducativa">Oferta Educativa</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/ofertaEducativa/tabla">Lista</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/directorio/tabla">Directorio</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/anexos/tabla">Anexos</a>
+        </li>
+
+        <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
+          <a class="nav-link dropdown-toggle"
+             role="button" data-bs-toggle="dropdown">
+            Consola
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/consola/oferta-list">Lista de Ofertas</a></li>
+            <li><a class="dropdown-item" href="/consola/ofertaEducativa/add">Agregar ofertas</a></li>
+            <li><a class="dropdown-item" href="/consola/divisiones/tabla">Lista de Divisiones</a></li>
+            <li><a class="dropdown-item" href="/consola/anexos/add">Formulario de Anexos</a></li>
+            <!--<li><a class="dropdown-item" href="/anexos/tabla">Lista de Anexos</a></li>-->
+            <!--<li><a class="dropdown-item" href="/directorio/tabla">Lista de Directorios</a></li>-->
+          </ul>
+
+        </li>
+
+        <div sec:authorize="isAuthenticated()" class="d-flex align-items-center ms-auto">
+
+    <!-- Usuario -->
+    <span class="me-3">
+        <strong>Usuario:</strong>
+        <span sec:authentication="name"></span>
+    </span>
+
+    <!-- Roles -->
+    <span class="me-3">
+        <strong>Roles:</strong>
+        <span sec:authentication="principal.authorities"></span>
+    </span>
+
+    <!-- Botón logout -->
+    <form th:action="@{/logout}" method="post" class="mb-0">
+        <button type="submit" class="btn btn-outline-danger btn-sm">
+            Cerrar sesión
+        </button>
+    </form>
+
+</div>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+</body>
+</html>
