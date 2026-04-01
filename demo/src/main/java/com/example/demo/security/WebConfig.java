@@ -23,7 +23,6 @@
                             "/consola/directorio/tabla/form", "/consola/directorio/save", "/consola/directorio/eliminar/*", "/consola/directorio/editar/*"
                         ).hasRole("ADMIN")
                         .requestMatchers("/consola/divisiones/tabla").hasAnyRole("ADMIN","COORDI")
-                        
                        // .requestMatchers("/email/**").hasAnyRole("ADMIN", "COORDI")
 
                                 .anyRequest().authenticated();
@@ -33,10 +32,10 @@
         .loginPage("/login")
         .permitAll()
         )
-.logout(logout -> logout.permitAll())
-        .exceptionHandling(ex -> ex
+.logout(logout -> logout.permitAll());
+      /*   .exceptionHandling(ex -> ex
             .accessDeniedPage("/login") // redirige al login en caso de 403
-        );
+        );*/
                 return http.build();
         }
 
