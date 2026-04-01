@@ -16,7 +16,7 @@
 
     <!-- Botón Nuevo -->
     <div class="text-end mb-4">
-        <a th:href="@{/consola/directorio/form}" class="btn btn-success" sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/consola/directorio/form}" class="btn btn-success" sec:authorize="hasAnyRole('ADMIN', 'MAESTRO')">
             <i class="bi bi-plus"></i> Nuevo
         </a>
     </div>

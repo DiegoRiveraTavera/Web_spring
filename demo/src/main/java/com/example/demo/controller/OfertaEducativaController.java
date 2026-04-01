@@ -89,7 +89,6 @@ public ResponseEntity<?> saveOfertaAsync(
 
     try {
 
-        // 🔥 Si viene división con id, hay que traerla de la BD
         if (oferta.getDivision() != null &&
             oferta.getDivision().getId() != 0) {
 

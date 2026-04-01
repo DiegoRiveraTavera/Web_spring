@@ -13,7 +13,7 @@
         public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
             http
                     .authorizeHttpRequests((authz) -> {
-                        authz.requestMatchers("/", "/login","/email/enviar", "/email/form", "/directorio/tabla", "/anexos/tabla").permitAll()
+                        authz.requestMatchers("/", "/login","/email/enviar", "/email/form", "/directorio/tabla", "/anexos/tabla","/Video/video.mp4", "/ofertaEducativa").permitAll()
                         .requestMatchers(
                             //Oferta Educativa
                             "/consola/oferta-list", "/ofertaEducativa/tabla", "/consola/ofertaEducativa/add", "/consola/ofertaEducativa/save", "/consola/ofertaEducativa/edit/*", 
@@ -23,6 +23,7 @@
                             "/consola/directorio/tabla/form", "/consola/directorio/save", "/consola/directorio/eliminar/*", "/consola/directorio/editar/*"
                         ).hasRole("ADMIN")
                         .requestMatchers("/consola/divisiones/tabla").hasAnyRole("ADMIN","COORDI")
+                        
                        // .requestMatchers("/email/**").hasAnyRole("ADMIN", "COORDI")
 
                                 .anyRequest().authenticated();

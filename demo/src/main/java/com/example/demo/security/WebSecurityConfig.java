@@ -49,13 +49,13 @@ public class WebSecurityConfig implements WebMvcConfigurer {
         manager.createUser(User
                 .withUsername("alumno")
                 .password(passwordEncoder().encode("1"))
-                .roles("USER")
+                .roles("ALUMNO")
                 .build());
 
         manager.createUser(User
                 .withUsername("maestro")
                 .password(passwordEncoder().encode("1"))
-                .roles("USER")
+                .roles("MAESTRO")
                 .build());
 
         return manager;
